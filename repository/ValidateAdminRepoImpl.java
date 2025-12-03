@@ -3,30 +3,26 @@ package org.techhub.repository;
 import org.techhub.Model.AdminLogin;
 import org.techhub.dbConfig.DBInitilize;
 
-public class ValidateAdminRepoImpl extends DBInitilize implements ValidateAdmin {
+public class ValidateAdminRepoImpl extends DBInitilize implements ValidateAdminRepo {
 
 	@Override
-	public boolean verifyAdminLogin(AdminLogin Login) {
-		// TODO Auto-generated method stub
-		
+	public boolean verifyAdminLogin(AdminLogin login) {
+
 		try {
-			pstmt = conn.prepareStatement("select *from admin where name=? and password=?");
-			pstmt.setString(1,Login.getUsername());
-			pstmt.setString(2,Login.getPassword());
 			
-			rs=pstmt.executeQuery();
-			
-			if(rs.next())
-			{
-				return true;
-			}
-		}
-		catch(Exception ex) {
-			System.out.println("the exception is occurs in  AdminValidateRepo");
+			pstmt = conn.prepareStatement("SELECT * FROM admin WHERE name=? AND password=?");
+
+			pstmt.setString(1, login.getUsername());
+			pstmt.setString(2, login.getPassword());
+
+			rs = pstmt.executeQuery();
+
+			return rs.next(); 
+		} catch (Exception ex) {
+			System.out.println("Exception in AdminValidateRepoImpl");
 			ex.printStackTrace();
 		}
+
 		return false;
 	}
-	
-
 }
